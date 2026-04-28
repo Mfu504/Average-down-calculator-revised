@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Average down calculator</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stock Average Calculator</title>
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0b0f14;
+        color: white;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .card {
+        background: #121821;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 8px;
+        border: none;
+        background: #1f2937;
+        color: white;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: none;
+        background: #00c805;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .buy-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    .result {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .green { color: #00c805; }
+    .red { color: #ff4d4d; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 Avg Down Calculator</h1>
+
+    <div class="card">
+        <h3>Add Purchase</h3>
+        <input type="number" id="shares" placeholder="Shares">
+        <input type="number" id="price" placeholder="Price per share">
+        <button onclick="addPurchase()">Add</button>
+    </div>
+
+    <div class="card">
+        <h3>Your Positions</h3>
+        <div id="list"></div>
+    </div>
+
+    <div class="card">
+        <h3>Stats</h3>
+        <div class="result">Total Shares: <span id="totalShares">0</span></div>
+        <div class="result">Total Invested: $<span id="totalCost">0</span></div>
+        <div class="result">Average Price: $<span id="avgPrice">0</span></div>
+    </div>
+
+    <div class="card">
+        <h3>Profit / Loss</h3>
+        <input type="number" id="currentPrice" placeholder="Current Market Price">
+        <button onclick="calculatePL()">Calculate P/L</button>
+        <div class="result" id="plResult"></div>
+    </div>
+</div>
+
+<script>
+let purchases = [];
+
+function addPurchase() {
+    let shares = parseFloat(document.getElementById("shares").value);
+    let price = parseFloat(document.getElementById("price").value);
+
+    if (!shares || !price) return;
+
+    purchases.push({ shares, price });
+    updateUI();
+}
+
+function updateUI() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    let totalShares = 0;
+    let totalCost = 0;
+
+    purchases.forEach((p, i) => {
+        totalShares += p.shares;
+        totalCost += p.shares * p.price;
+
+        list.innerHTML += `
+            <div class="buy-row">
+                <span>${p.shares} @ $${p.price}</span>
+                <span>$${(p.shares * p.price).toFixed(2)}</span>
+            </div>
+        `;
+    });
+
+    let avg = totalShares ? (totalCost / totalShares) : 0;
+
+    document.getElementById("totalShares").innerText = totalShares.toFixed(2);
+    document.getElementById("totalCost").innerText = totalCost.toFixed(2);
+    document.getElementById("avgPrice").innerText = avg.toFixed(2);
+}
+
+function calculatePL() {
+    let current = parseFloat(document.getElementById("currentPrice").value);
+
+    let totalShares = 0;
+    let totalCost = 0;
+
+    purchases.forEach(p => {
+        totalShares += p.shares;
+        totalCost += p.shares * p.price;
+    });
+
+    let value = totalShares * current;
+    let pl = value - totalCost;
+
+    let result = document.getElementById("plResult");
+
+    result.innerHTML = `P/L: $${pl.toFixed(2)}`;
+    result.className = "result " + (pl >= 0 ? "green" : "red");
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
